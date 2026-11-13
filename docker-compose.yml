@@ -1,0 +1,30 @@
+services:
+  api:
+    build: .
+    container_name: poo2-api
+
+    env_file:
+      - .env
+
+    environment:
+      SPRING_PROFILES_ACTIVE: ${SPRING_PROFILES_ACTIVE:-prod}
+      SPRING_DATASOURCE_URL: jdbc:postgresql://${DB_HOST}:${DB_PORT}/${DB_NAME}
+      SPRING_DATASOURCE_USERNAME: ${DB_USER}
+      SPRING_DATASOURCE_PASSWORD: ${DB_PASSWORD}
+      ARQUIVOS_URL: ${ARQUIVOS_URL:-http://poo2-arquivos:8090}
+      ARQUIVOS_API_KEY: ${ARQUIVOS_API_KEY:-}
+      JWT_SECRET: ${JWT_SECRET}
+      ADMIN_EMAIL: ${ADMIN_EMAIL:-admin}
+      ADMIN_PASSWORD: ${ADMIN_PASSWORD}
+
+    ports:
+      - "8080:8080"
+
+    networks:
+      - banco_default
+
+    restart: unless-stopped
+
+networks:
+  banco_default:
+    external: true
